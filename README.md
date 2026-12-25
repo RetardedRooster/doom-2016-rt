@@ -1,7 +1,7 @@
-# DOOM RT – ray tracing for DOOM (2016), beta
+# DOOM RT – ray tracing for DOOM (2016)
 
 > [!IMPORTANT]
-> **This is AI-generated software and a beta.** The code and this documentation were written by an AI assistant (Claude
+> **This is AI-generated software.** The code and this documentation were written by an AI assistant (Claude
 > by Anthropic), directed and tested by a human on one RTX PC (Steam version, 21:9 monitor). Expect bugs and use it at
 > your own risk.
 
@@ -16,11 +16,14 @@ loads into DOOM started from Steam, writes no log and sends no data.
 - Ray traced ambient (bounced) light
 - Ray traced light shadows
 - Ultrawide (21:9): HUD panels at the screen edges, and a field of view slider
-- DLSS / DLAA and DLSS Ray Reconstruction (optional, see below)
+- AMD FSR 3.1 upscaling (included)
+- DLSS / DLAA, DLSS Ray Reconstruction and DLSS Frame Generation (optional, see below)
+- An in-game settings window (**Home**), shown as a handheld terminal
 
 ## Requirements
 - DOOM (2016) on Steam, running with **Vulkan** (Options > Video > Advanced > Graphics API)
-- Windows 10/11 and a graphics card with Vulkan ray tracing (ray query). Only an NVIDIA RTX card has been tested.
+- Windows 10/11 and a graphics card with Vulkan ray tracing (ray query). Only one NVIDIA RTX card has
+  been tested; AMD and Intel cards are untested.
 - A recent graphics driver
 
 ## Install
@@ -30,10 +33,23 @@ loads into DOOM started from Steam, writes no log and sends no data.
    Vulkan layer.
 3. Start DOOM from Steam, load a level and press **Home**.
 
-The first start can take longer, because shaders are compiled again. All ray tracing effects are off the first time.
+The first start can take longer, because shaders are compiled again.
 To remove the mod, click **Uninstall** in the same program.
 
-## DLSS and Ray Reconstruction (optional, RTX cards)
+## Default settings
+Ray tracing turns on by itself when a level loads, with fairly heavy settings: reflections, strong ambient occlusion and
+light, shadows for all lights, multi-bounce light and upscaling on **Quality**. If it runs too slowly, press Home and lower
+"Upscaling" first, then "Light bounces" and "Light shadows". **All off** gives you the original picture.
+
+| Your card | Upscaler |
+|---|---|
+| NVIDIA, with the DLSS file added | DLSS |
+| NVIDIA without it, AMD and others | FSR 3.1 |
+
+You can switch with "Upscaler" in the window. If you installed 0.9.1 before, your old `doomrt.ini` settings are kept; use the
+**Defaults** button to get the new ones.
+
+## DLSS files (optional, RTX cards)
 The NVIDIA DLSS files are **not included**. Everything else works without them.
 
 1. Download the newest version (310 or newer) from TechPowerUp:
@@ -42,11 +58,11 @@ The NVIDIA DLSS files are **not included**. Everything else works without them.
    |---|---|---|
    | DLSS / DLAA | `nvngx_dlss.dll` | [NVIDIA DLSS DLL](https://www.techpowerup.com/download/nvidia-dlss-dll/) |
    | Ray Reconstruction | `nvngx_dlssd.dll` | [NVIDIA DLSS Ray Reconstruction DLL](https://www.techpowerup.com/download/nvidia-dlss-3-ray-reconstruction-dll/) |
-
-   Frame Generation (`nvngx_dlssg.dll`) is not used.
-2. In `DoomRTSetup.exe` click **Add downloaded files...** and choose both zips. Only files with a valid NVIDIA signature
-   are accepted. By hand: extract the two DLLs into the `dlss` folder of the mod.
-3. In the game press **Home**, turn on DLSS, then Ray Reconstruction.
+   | Frame Generation (RTX 40 or newer) | `nvngx_dlssg.dll` | [NVIDIA DLSS Frame Generation DLL](https://www.techpowerup.com/download/nvidia-dlss-3-frame-generation-dll/) |
+2. In `DoomRTSetup.exe` click **Add files...** and choose the zips. Only files with a valid NVIDIA signature are accepted.
+   By hand: extract the DLLs into the `dlss` folder of the mod.
+3. Restart the game. DLSS and frame generation (2x) are then used by default. Ray Reconstruction is off by default; it needs
+   DLSS and does not work together with FSR. Frame generation also needs "Hardware-accelerated GPU scheduling" in Windows.
 
 ## Keys
 | Key | |
@@ -55,7 +71,7 @@ The NVIDIA DLSS files are **not included**. Everything else works without them.
 | F9 | reflections on/off |
 | F7 | ambient occlusion: off / normal / strong |
 | F6 | light shadows: off / game lights / all lights |
-| F5 | DLSS: off / DLAA / Quality / Balanced / Performance |
+| F5 | upscaling: off / DLAA / Quality / Balanced / Performance |
 | F11 | off-screen objects: off / seen / all |
 
 ## Known limits
@@ -65,10 +81,14 @@ The NVIDIA DLSS files are **not included**. Everything else works without them.
 - "Off-screen objects: All" makes the game send the whole level now and then, which can cause a very short hitch. Use
   "Seen" if it bothers you.
 - Turning on DLSS for the first time can freeze the picture for a few seconds.
+- Frame generation adds some input delay. Turn it off in the window if you notice it.
+- While the settings window is open, your hands and weapon are hidden, and the terminal is held by your character's own
+  hands (read from the running game; no game files are included or saved). Before a level has loaded you see plain gloves
+  instead. Set "Animation" to Off in the window to turn off the animation and this.
 - The first-person weapon keeps the game's own reflections and occlusion.
 - The HUD move may catch elements it should not. Set "HUD to edges" to 0% if something looks out of place.
-- The field of view slider, "Off-screen objects: All" and the lower DLSS modes rely on one specific version of
-  `DOOMx64vk.exe`. With another version the slider does nothing, "All" behaves like "Seen", and DLSS follows the game's own
+- The field of view slider, "Off-screen objects: All" and the lower upscaling modes rely on one specific version of
+  `DOOMx64vk.exe`. With another version the slider does nothing, "All" behaves like "Seen", and upscaling follows the game's own
   resolution scale slider.
 
 If something goes wrong, please open an issue with your graphics card, driver version, settings and a screenshot.
@@ -76,5 +96,6 @@ If something goes wrong, please open an issue with your graphics card, driver ve
 ## License
 The mod is free to use. `DoomRTSetup.exe` contains NVIDIA NGX code, © NVIDIA Corporation; that part may only be used under
 the terms in [NVIDIA_LICENSE.txt](NVIDIA_LICENSE.txt), and may not be extracted or redistributed on its own.
+It also contains the AMD FSR 3.1 library, © Advanced Micro Devices, Inc., see [AMD_LICENSE.txt](AMD_LICENSE.txt).
 
-Not affiliated with or endorsed by id Software, Bethesda or NVIDIA. DOOM is a trademark of its owner.
+Not affiliated with or endorsed by id Software, Bethesda, NVIDIA or AMD. DOOM is a trademark of its owner.
