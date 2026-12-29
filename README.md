@@ -8,17 +8,20 @@
 **Download:** `DoomRTSetup.exe` from the [Releases](https://github.com/RetardedRooster/doom-2016-rt/releases) page.
 
 A Vulkan layer that adds ray traced effects to the PC version of DOOM (2016). It changes no game file and no save, only
-loads into DOOM started from Steam, writes no log and sends no data.
+loads into DOOM started from Steam, writes no log and sends no data. It also keeps [backup copies of your saves](#save-backups).
 
 ## What it adds
 - Ray traced reflections, including objects outside the screen
 - Ray traced ambient occlusion
 - Ray traced ambient (bounced) light
 - Ray traced light shadows
+- Effect lights: fires, torches, explosions, sparks, screens and glowing strips light their surroundings and cast shadows
+- Smoother baked shadows (no more blocky edges), stronger surface detail and finer textures when upscaling
 - Ultrawide (21:9): HUD panels at the screen edges, and a field of view slider
 - AMD FSR 3.1 upscaling (included)
 - DLSS / DLAA, DLSS Ray Reconstruction and DLSS Frame Generation (optional, see below)
-- An in-game settings window (**Home**), shown as a handheld terminal
+- An in-game settings window (**Home**), shown as a handheld terminal, with a short description for every option
+- Automatic backup copies of your saves
 
 ## Requirements
 - DOOM (2016) on Steam, running with **Vulkan** (Options > Video > Advanced > Graphics API)
@@ -38,16 +41,16 @@ To remove the mod, click **Uninstall** in the same program.
 
 ## Default settings
 Ray tracing turns on by itself when a level loads, with fairly heavy settings: reflections, strong ambient occlusion and
-light, shadows for all lights, multi-bounce light and upscaling on **Quality**. If it runs too slowly, press Home and lower
-"Upscaling" first, then "Light bounces" and "Light shadows". **All off** gives you the original picture.
+light, shadows for all lights, effect lights, multi-bounce light and upscaling on **Quality**. If it runs too slowly, press
+Home and lower "Upscaling" first, then "Light shadows", "Light bounces" and "Distance". **All off** gives you the original picture.
 
 | Your card | Upscaler |
 |---|---|
 | NVIDIA, with the DLSS file added | DLSS |
 | NVIDIA without it, AMD and others | FSR 3.1 |
 
-You can switch with "Upscaler" in the window. If you installed 0.9.1 before, your old `doomrt.ini` settings are kept; use the
-**Defaults** button to get the new ones.
+You can switch with "Upscaler" in the window. If you had an older version, your `doomrt.ini` settings are kept; use the
+**Defaults** button to get the current ones.
 
 ## DLSS files (optional, RTX cards)
 The NVIDIA DLSS files are **not included**. Everything else works without them.
@@ -74,7 +77,26 @@ The NVIDIA DLSS files are **not included**. Everything else works without them.
 | F5 | upscaling: off / DLAA / Quality / Balanced / Performance |
 | F11 | off-screen objects: off / seen / all |
 
+## Save backups
+When the game starts, and every 5 minutes while it runs, the mod copies your saves to `Documents\DoomRT Save Backups` if they
+changed. The saves themselves are only read. The last 40 copies are kept, and damaged (zeroed) saves are not copied. To restore
+one, close the game and copy its files back to `Saved Games\id Software\DOOM\base\savegame.user`.
+
+## More options
+These are in `doomrt.ini` next to the mod, under `[doomrt]`, and are read when the game starts. Add the line if it is missing.
+
+| Setting | Default | |
+|---|---|---|
+| `screen_light` | 200 | light of screens and glowing strips, in percent |
+| `normal_strength` | 135 | strength of surface bumps; 100 = original, up to 199 |
+| `texture_detail` | 75 | texture detail when upscaling, 30-100; lower = finer |
+| `smooth_lightmap` | 1 | smoother baked shadows; 0 = original |
+| `save_backup` | 1 | save backups; 0 = off |
+
 ## Known limits
+- The brightness of effect lights is an estimate, so some may look too strong or too weak. Adjust "Spark light", "Effect light"
+  and "Darkness" in the window, or set "Effect lights" to Previous for a brighter look closer to the original. Effect lights
+  need "Ambient light" or "Light shadows" to be on.
 - Some objects can still be missing from reflections, or appear late. The shadow of something that moved while off screen
   (a lift, for example) can linger for a few seconds.
 - Objects you have not looked at yet have approximate colours and lighting in reflections.
