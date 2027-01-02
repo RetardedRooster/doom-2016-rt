@@ -11,7 +11,7 @@ A Vulkan layer that adds ray traced effects to the PC version of DOOM (2016). It
 loads into DOOM started from Steam, writes no log and sends no data. It also keeps [backup copies of your saves](#save-backups).
 
 ## What it adds
-- Ray traced reflections, including objects outside the screen
+- Ray traced reflections, including objects outside the screen, also on glass (windows, panes, display covers)
 - Ray traced ambient occlusion
 - Ray traced ambient (bounced) light
 - Ray traced light shadows
@@ -76,6 +76,7 @@ The NVIDIA DLSS files are **not included**. Everything else works without them.
 | F6 | light shadows: off / game lights / all lights |
 | F5 | upscaling: off / DLAA / Quality / Balanced / Performance |
 | F11 | off-screen objects: off / seen / all |
+| End | noclip: fly through walls on/off (also in the window) |
 
 ## Save backups
 When the game starts, and every 5 minutes while it runs, the mod copies your saves to `Documents\DoomRT Save Backups` if they
@@ -102,6 +103,8 @@ These are in `doomrt.ini` next to the mod, under `[doomrt]`, and are read when t
 - Objects you have not looked at yet have approximate colours and lighting in reflections.
 - "Off-screen objects: All" makes the game send the whole level now and then, which can cause a very short hitch. Use
   "Seen" if it bothers you.
+- Noclip: leaving the level or skipping a trigger can break a mission, so switch it off before a checkpoint. It works in
+  single player only.
 - Turning on DLSS for the first time can freeze the picture for a few seconds.
 - Frame generation adds some input delay. Turn it off in the window if you notice it.
 - While the settings window is open, your hands and weapon are hidden, and the terminal is held by your character's own
